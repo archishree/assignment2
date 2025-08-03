@@ -1,0 +1,38 @@
+# Reverse Engineering Write-up: Dijkstra-C
+
+## Repository
+https://github.com/Maximetinu/Dijkstra-C.
+
+## Overview
+Implements Dijkstra’s single-source shortest-path algorithm in C, taking a graph as an adjacency matrix (from terminal or CSV) and optionally visualizing results via Graphviz. :contentReference[oaicite:1]{index=1}
+
+## Core Components
+- **Input/Output module:** Loads adjacency matrix and handles CLI/file I/O. :contentReference[oaicite:2]{index=2}  
+- **Dijkstra algorithm module:** Computes shortest distances and predecessors using the greedy selection of the nearest unvisited vertex. :contentReference[oaicite:3]{index=3}  
+- **Visualization module:** Invokes Graphviz to draw the graph and highlight paths. :contentReference[oaicite:4]{index=4}  
+
+## Function Summary (roles)
+| Component | Purpose |
+
+| `main` (dispatcher) | Parses arguments, selects input source, invokes algorithm and output. :contentReference[oaicite:5]{index=5} |
+| Graph reader | Reads adjacency matrix from CSV or terminal. :contentReference[oaicite:6]{index=6} |
+| `dijkstra` core | Computes shortest paths from source using smallest tentative distance selection. :contentReference[oaicite:7]{index=7} |
+| Output formatter | Prints paths/distances, handles verbosity. :contentReference[oaicite:8]{index=8} |
+| Graphviz invoker | Renders visualization of computed shortest path. :contentReference[oaicite:9]{index=9} |
+
+## Observed Behavior
+- Works with directed/bidirectional graphs; flexible input modes. :contentReference[oaicite:10]{index=10}  
+- Outputs shortest path(s) and distances; supports verbose/non-verbose execution. :contentReference[oaicite:11]{index=11}  
+- Visualizes results if Graphviz is available. :contentReference[oaicite:12]{index=12}  
+
+## Key Algorithm Concept
+Dijkstra’s algorithm selects the unvisited vertex with the smallest known distance, relaxes its neighbors, and repeats to compute shortest paths from the source. :contentReference[oaicite:13]{index=13}  
+
+## Improvements
+- Stronger input validation.  
+- Add unit tests.  
+- Support adjacency list for larger sparse graphs for efficiency.  
+
+## References
+- Maximetinu/Dijkstra-C repository. :contentReference[oaicite:14]{index=14}  
+- Dijkstra’s algorithm explanation. :contentReference[oaicite:15]{index=15}  
